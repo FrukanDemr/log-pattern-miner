@@ -1,1 +1,20 @@
+flowchart TB
+    A["Dosya veya stdin<br/>bir satır okunur"] --> B["mask_dynamic()<br/>yaygın değişken değerleri maskele"]
+    B --> C["normalize_tokens()<br/>satırı tokenlara ayır"]
+    C --> D["Aday indeksi<br/>token sayısı + ilk token"]
+    D --> E{"Benzerlik eşiği<br/>geçildi mi?<br/>en az 1 sabit eşleşme"}
+    E -->|Evet| F["Değişen konumları<br/>&lt;*&gt; olarak genelle"]
+    E -->|Hayır| G["Yeni T şablonu<br/>oluştur"]
+    F --> H["Önceki sayım ve pencereyle<br/>frekans + entropiyi hesapla"]
+    G --> H
+    H --> J["Sayaçları ve sınırlı son-kayıt<br/>penceresini güncelle"]
+    J --> I["JSONL veya tablo<br/>maskelenmiş şablon + puan"]
 
+    classDef input fill:#211a35,stroke:#8f62e8,color:#f7f3ff
+    classDef step fill:#171827,stroke:#8f62e8,color:#f7f3ff
+    classDef decision fill:#31234a,stroke:#ba91ff,color:#fff
+    classDef output fill:#1c2b35,stroke:#6aa6bf,color:#f7f3ff
+    class A input
+    class B,C,D,F,G,H,J step
+    class E decision
+    class I output
