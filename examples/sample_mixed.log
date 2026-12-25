@@ -1,0 +1,7 @@
+2026-12-26T10:15:00Z nginx access client=192.0.2.10 method=GET path=/api/orders/123456 status=200 request_id=7f2b9a10 response_ms=12
+2026-12-26T10:15:01Z nginx access client=192.0.2.11 method=GET path=/api/orders/987654 status=200 request_id=3c6d4e20 response_ms=11
+2026-12-26T10:15:02Z app info user_id=48291 action=checkout result=accepted trace_id=9ab13f01
+2026-12-26T10:15:03Z app info user_id=73014 action=checkout result=accepted trace_id=1cd24a02
+2026-12-26T10:15:04Z kernel warning task blocked pid=601234 duration=42s device=nvme0n1
+2026-12-26T10:15:05Z kernel warning task blocked pid=601235 duration=44s device=nvme0n1
+2026-12-26T10:15:06Z nginx error client=203.0.113.25 severity=ERROR message=upstream_timeout request_id=8e5f3a10
