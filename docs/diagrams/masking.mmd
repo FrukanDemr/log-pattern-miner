@@ -1,0 +1,16 @@
+flowchart TB
+    A["Örnek girdi A · sample_mixed.log<br/>2026-12-26T10:15:00Z<br/>… nginx access · client=192.0.2.10<br/>method=GET · path=/api/orders/123456<br/>status=200 · request_id=7f2b9a10 · response_ms=12"] --> MA["Maskelenen alanlar<br/>zaman · IP · uzun sayı · request ID"]
+    MA --> NA["Normalleştirilmiş A · kısaltılmış<br/>&lt;TIMESTAMP&gt; … nginx access · client=&lt;IP&gt;<br/>method=GET · path=/api/orders/&lt;NUM&gt;<br/>status=200 · request_id=&lt;ID&gt; · response_ms=12"]
+    B["Örnek girdi B · sample_mixed.log<br/>2026-12-26T10:15:01Z<br/>… nginx access · client=192.0.2.11<br/>method=GET · path=/api/orders/987654<br/>status=200 · request_id=3c6d4e20 · response_ms=11"] --> MB["Aynı maskeleme kuralları<br/>zaman · IP · uzun sayı · request ID"]
+    MB --> NB["Normalleştirilmiş B · kısaltılmış<br/>&lt;TIMESTAMP&gt; … nginx access · client=&lt;IP&gt;<br/>method=GET · path=/api/orders/&lt;NUM&gt;<br/>status=200 · request_id=&lt;ID&gt; · response_ms=11"]
+    NA --> C["Normalizasyon sonrası yalnızca<br/>response_ms değeri farklıdır.<br/>Şablon adımı bunu &lt;*&gt; yapabilir."]
+    NB --> C
+
+    classDef input fill:#211a35,stroke:#8f62e8,color:#f7f3ff
+    classDef mask fill:#31234a,stroke:#ba91ff,color:#fff
+    classDef normalized fill:#171827,stroke:#8f62e8,color:#f7f3ff
+    classDef note fill:#1c2b35,stroke:#6aa6bf,color:#f7f3ff
+    class A,B input
+    class MA,MB mask
+    class NA,NB normalized
+    class C note

@@ -1,0 +1,17 @@
+flowchart TB
+    A["Normalize edilmiş satır 1<br/>... request_id=&lt;ID&gt;<br/>response_ms=12"] --> C["Karşılaştırılan token yuvaları<br/>9 toplam · 8 eşleşme<br/>8/9 ≈ 0.89"]
+    B["Normalize edilmiş satır 2<br/>... request_id=&lt;ID&gt;<br/>response_ms=11"] --> C
+    C --> D{"0.89 ≥ varsayılan<br/>benzerlik eşiği 0.50?"}
+    D -->|Evet| E["Aday şablon eşleşti"]
+    E --> F["Değişen token genellenir<br/>response_ms=11 → &lt;*&gt;"]
+    F --> G["T000001 · count=2<br/>... request_id=&lt;ID&gt; &lt;*&gt;"]
+    D -->|Hayır| H["Yeni T şablonu oluşturulurdu"]
+
+    classDef line fill:#211a35,stroke:#8f62e8,color:#f7f3ff
+    classDef decision fill:#31234a,stroke:#ba91ff,color:#fff
+    classDef step fill:#171827,stroke:#8f62e8,color:#f7f3ff
+    classDef result fill:#1c2b35,stroke:#6aa6bf,color:#f7f3ff
+    class A,B line
+    class C,D decision
+    class E,F,H step
+    class G result

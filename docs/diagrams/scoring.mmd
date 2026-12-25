@@ -1,0 +1,17 @@
+flowchart TB
+    F["Frekans<br/>1 / (önceki şablon sayısı + 1)"] --> S["Puan<br/>0.80 × frekans<br/>+ 0.20 × entropi"]
+    H["Entropi<br/>son pencerenin normalize Shannon entropisi<br/>0–1 aralığı"] --> S
+    S --> T{"Puan ≥ --threshold?<br/>varsayılan 0.80"}
+    T -->|Evet| Y["anomaly = true"]
+    T -->|Hayır| N["anomaly = false"]
+    Y --> A["Örnek A · yeni şablon, H=0<br/>önceki sayım=0 → frekans=1.0<br/>puan=0.80 → işaretlenir"]
+    N --> B["Örnek B · ikinci kez, H=0<br/>önceki sayım=1 → frekans=0.5<br/>puan=0.40 → işaretlenmez"]
+
+    classDef input fill:#211a35,stroke:#8f62e8,color:#f7f3ff
+    classDef calc fill:#31234a,stroke:#ba91ff,color:#fff
+    classDef decision fill:#171827,stroke:#8f62e8,color:#f7f3ff
+    classDef result fill:#1c2b35,stroke:#6aa6bf,color:#f7f3ff
+    class F,H input
+    class S calc
+    class T decision
+    class Y,N,A,B result
